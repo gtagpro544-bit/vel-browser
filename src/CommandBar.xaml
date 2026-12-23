@@ -1,0 +1,67 @@
+<Window x:Class="Vel.CommandBar" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="VEL search bar" WindowStyle="None" AllowsTransparency="True"
+        Background="Transparent" ShowInTaskbar="False" ResizeMode="NoResize" ShowActivated="True" Deactivated="OnDeactivated" PreviewKeyDown="OnKey"
+        FontFamily="{DynamicResource UiFont}" FontSize="13.5" Foreground="{DynamicResource TextBrush}" UseLayoutRounding="True">
+  <Window.Resources>
+    <DataTemplate x:Key="ChipTemplate">
+      <Button x:Name="Chip" Click="Chip_Click" Style="{StaticResource PlainButton}" Height="28" Padding="11,0" Margin="0,0,5,5" Background="{DynamicResource HoverBrush}"
+              Foreground="{DynamicResource TextBrush}" Content="{Binding Engine.Name}" ToolTip="{Binding Hint}"/>
+      <DataTemplate.Triggers>
+        <DataTrigger Binding="{Binding On}" Value="True">
+          <Setter TargetName="Chip" Property="Background" Value="{DynamicResource AccentBrush}"/>
+          <Setter TargetName="Chip" Property="Foreground" Value="{DynamicResource OnAccentBrush}"/>
+        </DataTrigger>
+      </DataTemplate.Triggers>
+    </DataTemplate>
+    <Style x:Key="RowStyle" TargetType="ListBoxItem">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="Bd" Background="Transparent" CornerRadius="{DynamicResource Radius}" Padding="12,9"><ContentPresenter/></Border>
+            <ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource HoverBrush}"/></Trigger></ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <EventSetter Event="PreviewMouseLeftButtonUp" Handler="Row_Click"/>
+      <EventSetter Event="MouseMove" Handler="Row_MouseMove"/>
+    </Style>
+    <DataTemplate x:Key="RowTemplate">
+      <DockPanel>
+        <Grid Width="18" Height="18" Margin="0,0,14,0">
+          <TextBlock x:Name="Glyph" Text="{Binding Glyph}" FontFamily="{StaticResource IconFont}" FontSize="14" Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          <Image Source="{Binding Icon}" Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality"/>
+        </Grid>
+        <TextBlock DockPanel.Dock="Right" Text="{Binding Detail}" Foreground="{DynamicResource MutedBrush}" FontSize="12" Margin="16,0,0,0" MaxWidth="260" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+        <TextBlock Text="{Binding Text}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+      </DockPanel>
+    </DataTemplate>
+  </Window.Resources>
+
+  <Grid x:Name="Whole">
+    <Border x:Name="Dim" Background="Black" MouseDown="Dim_MouseDown"/>
+    <Grid x:Name="Card" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="16,0" RenderTransformOrigin=".5,0">
+      <Border x:Name="Shadow" Background="{DynamicResource ToolbarBrush}"><Border.Effect><DropShadowEffect BlurRadius="44" ShadowDepth="14" Direction="270" Opacity=".45"/></Border.Effect></Border>
+      <Border x:Name="Face" Background="{DynamicResource ToolbarBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1">
+        <StackPanel>
+          <DockPanel Margin="20,16,20,14">
+            <TextBlock Text="&#xE721;" FontFamily="{StaticResource IconFont}" FontSize="17" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,14,0"/>
+            <Grid>
+              <TextBlock x:Name="Placeholder" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="2,0" IsHitTestVisible="False" TextTrimming="CharacterEllipsis"/>
+              <TextBox x:Name="Input" TextChanged="Input_TextChanged" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextBrush}" CaretBrush="{DynamicResource AccentBrush}"
+                       SelectionBrush="{DynamicResource AccentBrush}" SelectionOpacity=".4" VerticalContentAlignment="Center" AutomationProperties.Name="Search or type an address"/>
+            </Grid>
+          </DockPanel>
+          <ItemsControl x:Name="Chips" ItemTemplate="{StaticResource ChipTemplate}" Margin="18,0,13,5" Focusable="False">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          </ItemsControl>
+          <Border x:Name="Line" Height="1" Background="{DynamicResource LineBrush}"/>
+          <ListBox x:Name="Results" ItemTemplate="{StaticResource RowTemplate}" ItemContainerStyle="{StaticResource RowStyle}" Background="Transparent" BorderThickness="0" Padding="8" Focusable="False"
+                   HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" MaxHeight="430"/>
+          <TextBlock x:Name="Hints" Foreground="{DynamicResource MutedBrush}" FontSize="11.5" Margin="20,2,20,12"/>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

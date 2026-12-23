@@ -1,0 +1,29 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { height: 100%; }
+body { margin: 0; min-height: 100%; font: 14px/1.5 var(--font), "Segoe UI", sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: default; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn { border: 0; background: var(--field); color: var(--field-text); padding: 8px 14px; border-radius: var(--radius); white-space: nowrap; }
+.btn:hover { box-shadow: inset 0 0 0 100px var(--hover); }
+.btn:active { transform: translateY(1px); }
+.btn.main { background: var(--accent); color: var(--on-accent); }
+.btn.quiet { background: transparent; color: inherit; }
+.btn.small { padding: 5px 10px; font-size: 13px; }
+
+input[type=text], input[type=search], select, textarea {
+  border: 1px solid transparent; background: var(--field); color: var(--field-text); padding: 8px 12px; border-radius: var(--radius); min-width: 0;
+}
+input::placeholder, textarea::placeholder { color: inherit; opacity: .55; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+input.bad { outline: 2px solid #e5484d; }
+textarea { width: 100%; min-height: 130px; resize: vertical; font: 13px/1.55 "Cascadia Code", Consolas, monospace; }
+select option { background: var(--field); color: var(--field-text); }
+
+dialog { border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px); background: var(--toolbar); color: var(--text); padding: 22px; width: min(400px, 90vw); }
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+dialog h2 { margin: 0 0 16px; font-size: 17px; font-weight: 600; }
+dialog label { display: grid; gap: 5px; margin-bottom: 12px; font-size: 13px; }
+dialog .ends { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }

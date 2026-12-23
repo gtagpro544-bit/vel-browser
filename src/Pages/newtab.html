@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New tab</title>
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/newtab.css">
+<style id="own"></style>
+</head>
+<body data-on="frame">
+<div id="back"></div>
+<main id="main">
+  <div id="clock" aria-hidden="true"></div>
+  <h1 id="hello"></h1>
+  <form id="search">
+    <button type="button" id="engine" title="Click for the next search engine"></button>
+    <input type="text" id="q" autocomplete="off" spellcheck="false" autofocus aria-label="Search or type an address">
+  </form>
+  <nav id="tiles" aria-label="Shortcuts"></nav>
+</main>
+<button class="btn quiet" id="edit">Customize</button>
+<dialog id="dialog"><form method="dialog" id="tileForm">
+  <h2 id="tileHead"></h2>
+  <label>Name<input type="text" id="tileName" autocomplete="off"></label>
+  <label>Address<input type="text" id="tileUrl" placeholder="youtube.com" autocomplete="off" spellcheck="false"></label>
+  <div class="ends">
+    <button type="button" class="btn quiet" id="tileRemove" style="margin-right:auto">Remove</button>
+    <button type="button" class="btn" id="tileCancel">Cancel</button>
+    <button class="btn main">Save shortcut</button>
+  </div>
+</form></dialog>
+<script type="application/json" id="state">__STATE__</script>
+<script src="/shared.js"></script>
+<script src="/newtab.js"></script>
+</body>
+</html>

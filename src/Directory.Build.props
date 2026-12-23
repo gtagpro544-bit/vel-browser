@@ -1,0 +1,7 @@
+<Project>
+  <!-- Build scratch files go to a short path: Windows' 260-character limit breaks WPF builds in deep folders. -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$([System.IO.Path]::GetTempPath())vel-build\obj\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$([System.IO.Path]::GetTempPath())vel-build\bin\</BaseOutputPath>
+  </PropertyGroup>
+</Project>

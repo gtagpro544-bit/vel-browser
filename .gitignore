@@ -1,0 +1,6 @@
+# Built app (make it with the command in the README)
+/VEL Browser/
+bin/
+obj/
+*.user
+.vs/

@@ -1,0 +1,29 @@
+body { min-height: 100vh; display: grid; align-items: center; background: var(--frame); overflow-x: hidden; }
+body.pictured { --text: #fff; --muted: rgb(255 255 255 / .8); --hover: rgb(255 255 255 / .14); color: #fff; }
+#back { position: fixed; inset: 0; background: var(--backdrop, var(--frame)) center / cover; }
+#back::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / var(--shade, 0)); }
+
+main { position: relative; width: min(760px, 100% - 64px); margin: 48px 0 72px clamp(32px, 11vw, 190px); }
+body.center main { margin-inline: auto; display: grid; justify-items: center; text-align: center; }
+
+#clock { font-size: clamp(56px, 15vw, var(--clock, 112px)); line-height: 1; font-weight: 300; letter-spacing: -.045em; margin-left: -.04em; font-variant-numeric: tabular-nums; }
+#clock small { font-size: .26em; letter-spacing: 0; margin-left: .3em; color: var(--muted); font-weight: 400; }
+h1 { margin: 14px 0 0; font-size: 22px; font-weight: 400; color: var(--muted); }
+
+#search { display: flex; width: 100%; max-width: 620px; margin-top: 34px; background: var(--field); color: var(--field-text); border-radius: calc(var(--radius) + 5px); padding: 5px; }
+#search:focus-within { box-shadow: 0 0 0 2px var(--accent); }
+#engine { border: 0; background: var(--accent); color: var(--on-accent); border-radius: var(--radius); padding: 0 15px; font-size: 13px; white-space: nowrap; }
+#engine:hover { filter: brightness(1.08); }
+#q { flex: 1; background: none; font-size: 16px; padding: 10px 14px; }
+#q:focus { outline: 0; }
+
+#tiles { display: flex; flex-wrap: wrap; gap: 6px; margin: 26px 0 0 -12px; }
+body.center #tiles { justify-content: center; margin-left: 0; }
+.tile { position: relative; width: 92px; padding: 12px 6px 9px; border-radius: var(--radius); display: grid; justify-items: center; gap: 8px; color: var(--text); text-decoration: none; font-size: 12.5px; background: none; border: 0; }
+.tile:hover, .tile:focus-visible { background: var(--hover); }
+.tile > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.site-icon { width: 44px; height: 44px; border-radius: calc(var(--radius) + 2px); background: var(--field); color: var(--field-text); display: grid; place-items: center; font-size: 18px; }
+.site-icon img { width: 24px; height: 24px; }
+.tile.add .site-icon { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--muted); }
+
+#edit { position: fixed; right: 16px; bottom: 14px; color: var(--muted); }
